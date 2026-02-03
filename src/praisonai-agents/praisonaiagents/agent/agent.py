@@ -1146,6 +1146,7 @@ class Agent:
                         llm_config['api_key'] = api_key
                     llm_config['metrics'] = metrics
                     self.llm_instance = LLM(**llm_config)
+                    self.llm = llm.get('model', 'gpt-4o-mini')  # Also set llm for compatibility
                 else:
                     # Create LLM with model string and base_url (cached for performance)
                     model_name = llm or Agent._get_default_model()
@@ -1159,6 +1160,7 @@ class Agent:
                         prompt_caching=prompt_caching,
                         claude_memory=claude_memory
                     )
+                    self.llm = model_name  # Also set llm for compatibility
                 self._using_custom_llm = True
             except ImportError as e:
                 raise ImportError(
