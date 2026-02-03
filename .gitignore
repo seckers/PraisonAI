@@ -19,7 +19,7 @@ praisonai_prompt.txt
 watch.sh
 docs.sh
 other
-output
+# output
 !src/praisonai/praisonai/cli/output/
 
 .files
